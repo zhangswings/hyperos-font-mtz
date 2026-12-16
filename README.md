@@ -1,94 +1,219 @@
+<div align="center">
+
 # hyperos-font-mtz
 
-把任意 TTF/OTF 字体（含可变字体）打包成 **MTZ 主题包**，免 Root 装进小米 / 红米 / POCO 的 **HyperOS / MIUI** 主题商店，并应用为系统字体。
+**把喜欢的字体，装进小米 / 红米 / POCO 的系统里。**
 
-A tiny toolkit + agent skill: turn any TTF/OTF font (variable fonts supported) into a `.mtz` theme and install it on Xiaomi / Redmi / POCO phones running HyperOS or MIUI — no root.
+一条命令把 TTF/OTF 打包成 HyperOS 主题包 · 免 Root · 自动生成 4 张字体样张 · 附 5 套开源字体开箱即用
+
+[![License](https://img.shields.io/badge/code%20license-MIT-blue.svg?style=flat-square)](LICENSE)
+[![Fonts](https://img.shields.io/badge/bundled%20fonts-OFL--1.1-2ea44f.svg?style=flat-square)](docs/fonts.md)
+[![Platform](https://img.shields.io/badge/platform-HyperOS%20%7C%20MIUI-ff6900.svg?style=flat-square)](#兼容性与边界)
+[![Root](https://img.shields.io/badge/root-not%20required-success.svg?style=flat-square)](#常见问题)
+
+<img src="docs/previews/gallery.jpg" alt="五款内置字体的封面样张" width="100%">
+
+<sub>Noto Sans SC · Noto Serif SC · LXGW WenKai · Smiley Sans · ZCOOL KuaiLe — 全部 OFL 开源许可，可自由商用</sub>
+
+</div>
 
 ---
 
-## 它解决什么
+## ✨ 这是什么
 
-| 痛点 | 做法 |
-|---|---|
-| 系统设置里没有「安装本地字体」入口 | 把字体打成主题商店认的 MTZ，走「我的 → 主题 → 从SD卡导入」 |
-| 手写 `description.xml` 容易和字体字重对不上 | 脚本读取 `fvar` 轴，自动生成匹配的 `<fontWeight>` |
-| 主题商店详情页只有灰底空白图 | 脚本用字体本身渲染 4 张 1080×1920 样张 + 1 张 285×74 缩略图 |
-| `adb push` 后选择器里看不到文件 | 附带 MediaStore 扫描命令 |
-| 界面路径反直觉（导入后主题列表不新增，字体在字体页） | 完整路径与踩坑表写在 `SKILL.md` / `docs/` |
+HyperOS / MIUI **没有「安装本地字体」的入口**，换系统字体只能通过主题商店的字体主题包（`.mtz`）。市面上的教程要么让你手动改 zip 结构、拼 `description.xml`，要么给一堆没有预览图的野包。
 
-## 仓库结构
+这个项目把它做成了一条完整的流水线：
 
-```
-hyperos-font-mtz/
-├── SKILL.md                  # agent 可执行的操作手册（WorkBuddy skill 格式）
-├── README.md
-├── LICENSE                   # MIT（仅覆盖脚本与文档，不含任何字体）
-├── scripts/
-│   ├── inspect_font.py       # 读字体：fvar 轴/实例、OS/2 字重、name、CJK 覆盖
-│   ├── build_mtz.py          # 渲染预览图 + description.xml + 打包 .mtz
-│   └── adb_install.sh        # push / 扫描 / 开主题商店 / dump UI / 截图
-└── docs/
-    ├── mtz-format.md         # MTZ 包结构与 description.xml 字段
-    └── hyperos-flow.md       # HyperOS 上的导入/应用界面流程与实测记录
-```
+- 🧰 **`build_mtz.py`** — 给任意 TTF/OTF（含可变字体），自动读取字重轴、生成 4 张 1080×1920 样张 + 缩略图、写出字重匹配的 `description.xml`、打包成 `.mtz`
+- 📦 **5 套内置 OFL 字体** — 在 [Releases](https://github.com/zhangswings/hyperos-font-mtz/releases) 直接下 `.mtz`，不用自己打包
+- 📱 **免 Root 安装** — `adb` 推送 + 主题商店「从SD卡导入」，全程不碰系统分区、不解锁 BL
+- 🤖 **Agent Skill** — 整个流程写成 [SKILL.md](SKILL.md)，装进 WorkBuddy 后一句话就能让 AI 帮你完成
+- 📖 **踩坑已踩完** — 导入后主题列表不显示字体？选择器看不到文件？日志里的「假报错」长什么样？都写在 [docs/hyperos-flow.md](docs/hyperos-flow.md) 里
 
-## 快速开始
+## 📦 内置字体（开箱即用）
 
-依赖：Python 3.9+、Pillow、`adb`（Android platform-tools）。
+全部 **SIL Open Font License 1.1** —— 免费、可商用、可再分发。
+
+| 字体 | 中文名 | 类型 | 字重 | 大小 | 下载 |
+|---|---|---|---|---|---|
+| **Noto Sans SC** | 思源黑体 | 无衬线黑体 | 100 – 900 可变（7 档） | 11.2 MB | [⬇ NotoSansSC.mtz](https://github.com/zhangswings/hyperos-font-mtz/releases/download/v1.0.0/NotoSansSC.mtz) |
+| **Noto Serif SC** | 思源宋体 | 宋体 | 200 – 900 可变（7 档） | 15.2 MB | [⬇ NotoSerifSC.mtz](https://github.com/zhangswings/hyperos-font-mtz/releases/download/v1.0.0/NotoSerifSC.mtz) |
+| **LXGW WenKai** | 霞鹜文楷 | 楷体 | Regular 400 | 12.7 MB | [⬇ LXGWWenKai.mtz](https://github.com/zhangswings/hyperos-font-mtz/releases/download/v1.0.0/LXGWWenKai.mtz) |
+| **Smiley Sans** | 得意黑 | 展示黑体（斜体） | Regular 400 | 1.9 MB | [⬇ SmileySans.mtz](https://github.com/zhangswings/hyperos-font-mtz/releases/download/v1.0.0/SmileySans.mtz) |
+| **ZCOOL KuaiLe** | 站酷快乐体 | 标题字 | Regular 400 | 1.4 MB | [⬇ ZCOOLKuaiLe.mtz](https://github.com/zhangswings/hyperos-font-mtz/releases/download/v1.0.0/ZCOOLKuaiLe.mtz) |
+
+详细来源、SHA-256、许可证 → [docs/fonts.md](docs/fonts.md) ｜ 机器可读 → [fonts/catalog.json](fonts/catalog.json)
+
+> ⚠️ **为什么没有「OPPO Sans / 小米 MiSans / 鸿蒙字体」这种大厂字体？**
+> 它们虽然「个人和企业免费商用」，但授权条款通常禁止**再分发 / 另开下载渠道**。把它们放进公开仓库的 Release 属于越权分发，所以本项目只收录明确允许再分发的 OFL 字体。想用这类字体，请到官方页面自行下载源文件，再用 [build_mtz.py](scripts/build_mtz.py) 本地打包自用——脚本不限于内置字体。
+
+## 🚀 快速开始
+
+### 方式 A：直接用现成的（1 分钟）
+
+1. 从上方表格下载任意 `.mtz` 发到手机（或 `adb push`）
+2. 手机打开 **主题商店 → 我的 → 主题 → 从SD卡导入**，选中 `.mtz`
+3. 返回 **我的 → 字体 → 本地**，点开刚导入的字体 → **应用**
+
+> 导入后「主题」列表不会多出条目，字体在「我的 → 字体 → 本地」里——这是最反直觉的一步，其余细节见 [docs/hyperos-flow.md](docs/hyperos-flow.md)。
+
+### 方式 B：打包你自己的字体
 
 ```bash
 pip install pillow
+git clone https://github.com/zhangswings/hyperos-font-mtz && cd hyperos-font-mtz
 
-# 1. 看看字体是什么结构（可变轴、字重实例、汉字覆盖）
+# 1) 先看字体结构：字重实例、字重值、汉字覆盖
 python3 scripts/inspect_font.py /path/to/font.ttf
 
-# 2. 生成预览图并打包（产物在 ./out）
+# 2) 生成样张 + description.xml + .mtz
 python3 scripts/build_mtz.py \
   --font /path/to/font.ttf \
-  --title "My Font 4.0" \
-  --author "Foundry" \
-  --out-dir ./out
+  --title "My Font 4.0" --author "Foundry" \
+  --tagline "为屏幕阅读而生的现代黑体" \
+  --out-dir out/my-font
 
-# 3. 推到手机并登记到媒体库
-scripts/adb_install.sh push out/MyFont40.mtz /sdcard/Download
-
-# 4. 打开主题商店，按 SKILL.md 第 4 步完成导入与应用
+# 3) 推到手机并登记到媒体库（关键：不扫描选择器里看不到）
+scripts/adb_install.sh push out/my-font/MyFont40.mtz /sdcard/Download
 scripts/adb_install.sh awake
 scripts/adb_install.sh open-themes
 ```
 
-## 产物
+产物：
 
 ```
-out/
-├── <name>.mtz
-├── description.xml
+out/my-font/
+├── MyFont40.mtz              # 主题包
+├── description.xml           # version 5.6 / uiVersion 10，字重自动对齐
 └── preview/
     ├── preview_fonts_0.jpg   # 封面：字体名 + 标语 + 字重轨道
-    ├── preview_fonts_1.jpg   # 字重阶梯
+    ├── preview_fonts_1.jpg   # 字重阶梯（可变 5 档 / 静态单档居中版）
     ├── preview_fonts_2.jpg   # 汉字与标点样张
     ├── preview_fonts_3.jpg   # 数字、西文与通用界面示例
     └── preview_fonts_small_0.png
 ```
 
-预览文案全部为通用字体样张，可用 `--tagline` / `--desc` / `--desc-en` 覆盖。
+常用参数：`--desc` / `--desc-en` / `--name` / `--out-dir`，完整见 `python3 scripts/build_mtz.py -h`。
+
+### 方式 C：作为 WorkBuddy Skill 使用
+
+```bash
+git clone https://github.com/zhangswings/hyperos-font-mtz ~/.workbuddy/skills/hyperos-font-mtz
+```
+
+之后直接说「把 `/path/字体.ttf` 装到我手机上」，AI 会按 [SKILL.md](SKILL.md) 检查字体 → 打包 → adb 推送 → 主题商店导入 → 应用 → 三处验证。
+
+## 🖼 预览样张
+
+每套字体都用**字体本身**渲染四张 1080×1920 样张，统一版式、统一配色，全部为通用字体文案：
+
+| 封面 | 字重 | 字形 | 数字与界面 |
+|---|---|---|---|
+| 字体名 + 标语 + 字重轨道 | 各字重并排对比 | 汉字、常用字表、全半角标点 | 08:30、通用通知卡片、等宽数字、英文大小写 |
+
+- 版式留了 140px 安全边距，主题商店详情页会把竖图左右各裁掉约 100px 也不会切字。
+- 静态单字重字体自动切换为居中展示版式。
+- 不包含任何第三方品牌、业务字样；`--tagline` 可换文案。
+
+## ⚙️ 命令参考
+
+| 命令 | 作用 |
+|---|---|
+| `scripts/inspect_font.py <font>` | 读 `fvar` 轴与实例、`OS/2` 字重、name 表、CJK 覆盖，打印应写入 `<fontWeight>` 的值 |
+| `scripts/build_mtz.py --font … --title … [options]` | 生成预览图、`description.xml`、打包 `.mtz` 并打印 SHA-256 |
+| `scripts/adb_install.sh push <mtz> [dir]` | `adb push` + MediaStore `scan_file` |
+| `scripts/adb_install.sh scan <device_file>` | 只登记一个已存在的文件 |
+| `scripts/adb_install.sh open-themes` | 启动主题商店主界面 |
+| `scripts/adb_install.sh awake` | USB 连接时保持常亮 + 唤醒屏幕 |
+| `scripts/adb_install.sh dump-ui [out.xml]` | dump 界面层级，用来算点击坐标 |
+| `scripts/adb_install.sh shot <out.png>` | 截屏 |
+
+## 🧭 实测记录
+
+| 项目 | 结果 |
+|---|---|
+| 环境 | HyperOS 4（Android 17），1280×2772 屏，中文系统，免 Root |
+| 可变字体（5 个字重实例：300/400/500/600/700） | ✅ 导入、应用成功；`DRM_SUCCESS, ApplyCodeSet=[fonts]`，`font_var_weight` 与 `<fontWeight>` 一致 |
+| 静态单字重字体（LXGW WenKai Regular） | ✅ 导入、应用成功；`font_var_weight=[400]`，界面切换为楷体 |
+| 7 档实例的 Noto 可变包 | 由同一脚本生成，未单独在机身上逐一验证（导入逻辑相同，欢迎反馈） |
+| 自绘 4 张预览图 | ✅ 主题商店详情页正常展示，无裁切 |
 
 ## 兼容性与边界
 
-- 实测通过：**HyperOS 4**（Android 17），可变字体，字重 300–700，免 Root，无签名拦截。
-- 理论上适用于使用同一主题引擎的 HyperOS / MIUI 版本；MTZ 校验策略因机型与版本而异，少数机器可能提示不兼容——这种情况不要尝试绕过。
-- 更换字体只作用于系统层；自带字体的 App（社交、支付、短视频等）不会跟随。
-- 系统大版本更新后可能需要重新应用。
-- 仅支持 TTF/OTF（`glyf`/`CFF`）；`ttc` 字体集合需先拆成单字体。
+- 目标设备：小米 / 红米 / POCO，HyperOS 或 MIUI，主题引擎为同一套即可；不同机型/地区的文案与签名策略可能有差异。
+- 不支持：TTF Collection（`.ttc`）需先拆单个字体；部分机型/版本若提示主题不兼容，属系统侧校验，本项目不做绕过。
+- 字体生效范围：系统层。自带字体的 App（社交、支付、短视频等）不会跟随变化。
+- 系统大版本更新后字体可能回退默认，重新应用一次即可。
+- 重复导入同名包会出现多条条目（目前没有删除入口），建议一次导入到位。
 
-## 字体授权
+## 常见问题
 
-本仓库**不包含任何字体文件**，也不会替任何人分发字体。你放入的字体须自己有权使用；打包只把字体字节原样放进 zip（条目名改为 `fonts/Roboto-Regular.ttf`，这是主题引擎要求的路径），不改动字形、不做二次开发。字体各自的授权条款仍然约束你如何使用与分发它。
+<details>
+<summary><b>为什么文件选择器里看不到我 push 进去的 .mtz？</b></summary>
 
-## 作为 Skill 安装
+`adb push` 的文件不会自动进入媒体库，主题商店的文件选择器只列已索引文件。执行 `scripts/adb_install.sh push …`（内部调用 `content call … scan_file`）后再重新进入目录即可。
+</details>
 
-把整个目录复制到 `~/.workbuddy/skills/hyperos-font-mtz/`（或项目内 `.workbuddy/skills/`），对话里提到「把字体装到小米/红米」「ttf 转 mtz」「换个系统字体」即可触发。
+<details>
+<summary><b>导入完了，主题列表里怎么没有？</b></summary>
 
-## License
+字体主题注册在「我的 → 字体 → 本地」，不在「我的 → 主题」列表。logcat 里 `can not find id for path …` 是假警告，成功导入也会出现。
+</details>
 
-脚本与文档采用 MIT License，见 [LICENSE](LICENSE)。
+<details>
+<summary><b>应用了但微信/抖音还是原字体？</b></summary>
+
+这些 App 自带字体或自绘文字，系统字体替换对它们无效，属正常现象。
+</details>
+
+<details>
+<summary><b>为什么不用 Root / Magisk？</b></summary>
+
+替换 `/system/fonts` 需要解锁 BL + Root，会失去 OTA、易被系统更新打回。走主题商店的字体主题包免 Root，成本最低、可随时切换。
+</details>
+
+<details>
+<summary><b>我自己的字体授权允许吗？</b></summary>
+
+本项目只对 OFL 等可再分发字体做分发；你自行打包的字体请自行确认授权。脚本只把字体字节原样放进 zip（条目名 `fonts/Roboto-Regular.ttf` 是主题引擎要求），不改字形。
+</details>
+
+## 📁 项目结构
+
+```
+hyperos-font-mtz/
+├── SKILL.md                    # Agent Skill：AI 可执行的完整操作手册
+├── README.md
+├── LICENSE                     # MIT（仅脚本与文档）
+├── fonts/
+│   └── catalog.json            # 内置字体目录（来源 / 许可证 / SHA-256 / 下载地址）
+├── scripts/
+│   ├── build_mtz.py            # 渲染预览图 + description.xml + 打包 .mtz
+│   ├── inspect_font.py         # 读字体元数据
+│   └── adb_install.sh          # adb 辅助命令集
+├── docs/
+│   ├── fonts.md                # 字体目录与上游校验表
+│   ├── mtz-format.md           # MTZ 包结构 / description.xml 字段 / 预览图规格
+│   ├── hyperos-flow.md         # 主题商店导入路径、日志特征、adb 注意事项
+│   └── previews/               # 内置字体封面展示
+└── licenses/                   # 各内置字体上游 OFL 原文（随字体分发）
+```
+
+## 🤝 贡献
+
+- 想加新字体？必须是 **OFL / 允许再分发** 的授权，并在 PR 里附上上游许可证原文与来源链接；仅「免费商用但禁止再分发」的字体不接受打包进 Release。
+- 发现某个 HyperOS / MIUI 版本上行为不同，欢迎带 `adb logcat | grep APP-AVTT` 片段开 issue。
+
+## 📜 字体许可与致谢
+
+- **Noto Sans SC / Noto Serif SC** — © Google LLC / Adobe，SIL OFL 1.1（[文本](licenses/OFL-NotoSansSC.txt)）
+- **LXGW WenKai（霞鹜文楷）** — © 2021–2026 LXGW，SIL OFL 1.1（[文本](licenses/OFL-LXGW-WenKai.txt)）
+- **Smiley Sans（得意黑）** — © 2022–2024 atelierAnchor，SIL OFL 1.1（[文本](licenses/OFL-SmileySans.txt)）
+- **ZCOOL KuaiLe（站酷快乐体）** — © 2018 The ZCOOL KuaiLe Project Authors，SIL OFL 1.1（[文本](licenses/OFL-ZCOOLKuaiLe.txt)）
+
+各字体版权归原作者所有；`.mtz` 包内为未经修改的字体文件，随包分发时保留其许可证。项目代码与文档采用 [MIT License](LICENSE)。
+
+## ⚖️ License
+
+MIT © hyperos-font-mtz contributors

@@ -1,9 +1,9 @@
 ---
-version: "1.0.0"
+version: "1.1.0"
 name: "hyperos-font-mtz"
 display_name: "把字体装进 HyperOS 主题商店"
 display_name_en: "Install a custom font on HyperOS via MTZ"
-description_zh: "把任意 TTF/OTF 字体（含可变字体）打包成 MTZ 主题包，并用 adb + 主题商店本地导入让它在小米/红米/POCO 的 HyperOS 或 MIUI 上生效：自动生成 4 张 1080×1920 字体预览图、匹配字重的 description.xml，免 Root 完成导入与应用。当用户说「把某字体装到小米/红米手机」「字体做成主题包」「HyperOS 换字体」「ttf 转 mtz」「字体预览图」时使用。"
+description_zh: "把任意 TTF/OTF 字体（含可变字体）打包成 MTZ 主题包，并用 adb + 主题商店本地导入让它在小米/红米/POCO 的 HyperOS 或 MIUI 上生效：自动生成 4 张 1080×1920 字体预览图、匹配字重的 description.xml，免 Root 完成导入与应用；内置 5 套 OFL 开源字体的现成 MTZ 可直接下载。当用户说「把某字体装到小米/红米手机」「字体做成主题包」「HyperOS 换字体」「ttf 转 mtz」「字体预览图」时使用。"
 description_en: "Package any TTF/OTF font (variable fonts included) into a HyperOS/MIUI theme (.mtz) and install it without root via adb and the Themes app local import flow: auto-generates 1080x1920 preview cards, a description.xml whose fontWeight matches the font's real weight stops, and walks the on-device import/apply UI."
 category: "mobile"
 ---
@@ -15,6 +15,16 @@ category: "mobile"
 **合规前提（每次先确认）**
 - 字体来源合法：用户自己下载或购买、授权允许个人使用；仓库与产物里不附带字体二进制，也不替用户二次分发。
 - 只在用户本人的设备上操作；不抓取、不记录设备序列号、账号、手机号。
+
+## 内置字体目录（可直接下载，不用打包）
+
+`fonts/catalog.json` 与 `docs/fonts.md` 收录了 5 套 **OFL-1.1** 开源中文字体的现成 `.mtz`（Noto Sans SC、Noto Serif SC、LXGW WenKai、Smiley Sans、ZCOOL KuaiLe），全部托管在本仓库 Releases：
+
+```
+https://github.com/zhangswings/hyperos-font-mtz/releases/download/v1.0.0/<Asset>.mtz
+```
+
+用户点名要其中某款时，直接下载对应 `.mtz` 跳到第 3 步即可；需要别的字体再走下面的打包流程。只收录 OFL 等允许再分发的字体——「免费商用但禁止再分发」的厂商字体不放进目录，用户要就自己从官方页面拿源文件本地打包。
 
 ## 前置条件
 
@@ -123,6 +133,7 @@ adb shell input tap <cx> <cy>           # bounds 取中心点
 | 重复导入后列表出现多个同名条目 | 每次导入新建一条资源 | 长按只会进详情页，未发现删除入口；建议一次导入到位 |
 | 换了字体但某些 App 没变 | App 自带字体/自绘文字 | 正常现象，系统级替换管不到 |
 | 系统大版本更新后字体回默认 | 主题资源被重置 | 回字体列表重新应用即可 |
+| 单字重静态字体只有一档 `fontWeight=400` | 正常（字体本身只有一个字重） | 界面粗体由系统合成；不要为它伪造多档字重 |
 | 提示主题不兼容 / 校验失败 | 部分机型/版本有签名策略 | 无解时如实告知用户，不要尝试绕过系统校验 |
 
 ## 交付清单

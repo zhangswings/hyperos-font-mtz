@@ -5,6 +5,6 @@ out/
 *.ttc
 __pycache__/
 .DS_Store
-ui*.xml
-*.png
-*.jpg
+/*.xml
+/*.png
+/*.jpg

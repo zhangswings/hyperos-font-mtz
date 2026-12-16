@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "release": "v1.0.0",
+  "fonts": [
+    {
+      "id": "noto-sans-sc",
+      "title": "Noto Sans SC",
+      "zh": "思源黑体",
+      "author": "Google · Adobe",
+      "category": "无衬线黑体 / Sans",
+      "weights": [
+        100,
+        300,
+        350,
+        400,
+        500,
+        700,
+        900
+      ],
+      "variable": true,
+      "asset": "NotoSansSC.mtz",
+      "source_repo": "notofonts/noto-cjk",
+      "source_path": "Sans/Variable/TTF/Subset/NotoSansSC-VF.ttf",
+      "license": "OFL-1.1",
+      "license_file": "licenses/OFL-NotoSansSC.txt",
+      "desc": "覆盖完整的现代无衬线黑体，适合正文、界面与标题。",
+      "size": 11751106,
+      "size_mb": 11.21,
+      "sha256": "2738b091f1d29d8484211d93d52c7cad58cc120a2f4bfadd073bacf69dcb8a1f",
+      "download": "https://github.com/zhangswings/hyperos-font-mtz/releases/download/v1.0.0/NotoSansSC.mtz",
+      "preview_dir": "font-packs/out/noto-sans-sc/preview",
+      "preview": "docs/previews/noto-sans-sc.jpg"
+    },
+    {
+      "id": "noto-serif-sc",
+      "title": "Noto Serif SC",
+      "zh": "思源宋体",
+      "author": "Google · Adobe",
+      "category": "宋体 / Serif",
+      "weights": [
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        900
+      ],
+      "variable": true,
+      "asset": "NotoSerifSC.mtz",
+      "source_repo": "notofonts/noto-cjk",
+      "source_path": "Serif/Variable/TTF/Subset/NotoSerifSC-VF.ttf",
+      "license": "OFL-1.1",
+      "license_file": "licenses/OFL-NotoSerifSC.txt",
+      "desc": "横细竖粗的现代宋体，适合长文、书刊与标题。",
+      "size": 15939961,
+      "size_mb": 15.2,
+      "sha256": "20b9bbb6e5eac2ad275b5a86500556e6a7485967bf4c4bf4b76b755857d82f0e",
+      "download": "https://github.com/zhangswings/hyperos-font-mtz/releases/download/v1.0.0/NotoSerifSC.mtz",
+      "preview_dir": "font-packs/out/noto-serif-sc/preview",
+      "preview": "docs/previews/noto-serif-sc.jpg"
+    },
+    {
+      "id": "lxgw-wenkai",
+      "title": "LXGW WenKai",
+      "zh": "霞鹜文楷",
+      "author": "LXGW",
+      "category": "楷体 / Kai",
+      "weights": [
+        400
+      ],
+      "variable": false,
+      "asset": "LXGWWenKai.mtz",
+      "source_repo": "lxgw/LxgwWenKai",
+      "source_path": "releases/tag/v1.530 (LXGWWenKai-Regular.ttf)",
+      "license": "OFL-1.1",
+      "license_file": "licenses/OFL-LXGW-WenKai.txt",
+      "desc": "温润清晰的楷体，适合阅读与文艺排版。",
+      "size": 13270894,
+      "size_mb": 12.66,
+      "sha256": "093deb3c8dee34a2ad286de1d104be812b3bffc5cda4021d3bbbf9fd9ae88b64",
+      "download": "https://github.com/zhangswings/hyperos-font-mtz/releases/download/v1.0.0/LXGWWenKai.mtz",
+      "preview_dir": "font-packs/out/lxgw-wenkai/preview",
+      "preview": "docs/previews/lxgw-wenkai.jpg"
+    },
+    {
+      "id": "smiley-sans",
+      "title": "Smiley Sans",
+      "zh": "得意黑",
+      "author": "ATELIER ANCHOR",
+      "category": "展示黑体 / Display",
+      "weights": [
+        400
+      ],
+      "variable": false,
+      "asset": "SmileySans.mtz",
+      "source_repo": "atelier-anchor/smiley-sans",
+      "source_path": "releases/tag/v2.0.1 (SmileySans-Oblique.ttf)",
+      "license": "OFL-1.1",
+      "license_file": "licenses/OFL-SmileySans.txt",
+      "desc": "窄长倾斜的展示黑体，适合标题、海报与封面。",
+      "size": 1976122,
+      "size_mb": 1.88,
+      "sha256": "5fe78923cdaeec9e1e7d1b3e88af383956effcdca8f31765f8616024da46ee16",
+      "download": "https://github.com/zhangswings/hyperos-font-mtz/releases/download/v1.0.0/SmileySans.mtz",
+      "preview_dir": "font-packs/out/smiley-sans/preview",
+      "preview": "docs/previews/smiley-sans.jpg"
+    },
+    {
+      "id": "zcool-kuaile",
+      "title": "ZCOOL KuaiLe",
+      "zh": "站酷快乐体",
+      "author": "ZCOOL",
+      "category": "标题字 / Display",
+      "weights": [
+        400
+      ],
+      "variable": false,
+      "asset": "ZCOOLKuaiLe.mtz",
+      "source_repo": "google/fonts",
+      "source_path": "ofl/zcoolkuaile/ZCOOLKuaiLe-Regular.ttf",
+      "license": "OFL-1.1",
+      "license_file": "licenses/OFL-ZCOOLKuaiLe.txt",
+      "desc": "圆润活泼的标题字。",
+      "size": 1456638,
+      "size_mb": 1.39,
+      "sha256": "a50d1187b81270a454360bac67a87814212356ba7ad3bc8d784e140b85e69c5c",
+      "download": "https://github.com/zhangswings/hyperos-font-mtz/releases/download/v1.0.0/ZCOOLKuaiLe.mtz",
+      "preview_dir": "font-packs/out/zcool-kuaile/preview",
+      "preview": "docs/previews/zcool-kuaile.jpg"
+    }
+  ]
+}

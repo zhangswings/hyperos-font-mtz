@@ -42,10 +42,10 @@ HAIR = (219, 223, 218)
 
 WEIGHT_NAMES = {
     100: "Thin", 200: "ExtraLight", 300: "Light", 400: "Regular",
-    500: "Medium", 600: "Semibold", 700: "Bold", 800: "ExtraBold", 900: "Black",
+    350: "Normal", 500: "Medium", 600: "Semibold", 700: "Bold", 800: "ExtraBold", 900: "Black",
 }
 WEIGHT_NAMES_ZH = {
-    100: "极细", 200: "超细", 300: "细体", 400: "常规",
+    100: "极细", 200: "超细", 300: "细体", 400: "常规", 350: "标准",
     500: "中等", 600: "中粗", 700: "粗体", 800: "特粗", 900: "极粗",
 }
 
@@ -202,14 +202,23 @@ def render_previews(p, title, tagline, tagline_en, weights, out_dir):
     span = "%d - %d" % (stops[0], stops[-1]) if len(stops) > 1 else str(stops[0])
     p.header(d, "字重 · WEIGHT", span)
     top, step = 262, 236
-    for i, w in enumerate(stops):
-        y = top + i * step
-        p.text(d, (M, y + 72), str(w), 34, 500, ACCENT)
-        p.text(d, (M + 132, y + 6), "清晰阅读 Aa", 84, w, INK)
-        p.text(d, (W - M, y + 56), "%s %s" % (WEIGHT_NAMES.get(w, ""), WEIGHT_NAMES_ZH.get(w, "")),
-               28, 500, MUTE, anchor="ra")
-        p.hairline(d, y + 168)
-    if len(stops) > 1:
+    if len(stops) == 1:
+        # Static font: one centred showcase instead of a single lonely row.
+        w = stops[0]
+        p.center(d, 620, "清晰阅读 Aa", 118, w, INK, max_w=W - M * 2)
+        d.rounded_rectangle([W // 2 - 36, 850, W // 2 + 36, 856], radius=3, fill=ACCENT)
+        p.center(d, 892, "单字重 · %d %s %s" % (w, WEIGHT_NAMES.get(w, ""), WEIGHT_NAMES_ZH.get(w, "")),
+                 34, 500, MUTE, max_w=W - M * 2)
+        p.center(d, 960, "标题加粗由系统自动合成", 30, 400, MUTE, max_w=W - M * 2)
+        p.center(d, 1740, title, 30, 500, MUTE)
+    else:
+        for i, w in enumerate(stops):
+            y = top + i * step
+            p.text(d, (M, y + 72), str(w), 34, 500, ACCENT)
+            p.text(d, (M + 132, y + 6), "清晰阅读 Aa", 84, w, INK)
+            p.text(d, (W - M, y + 56), "%s %s" % (WEIGHT_NAMES.get(w, ""), WEIGHT_NAMES_ZH.get(w, "")),
+                   28, 500, MUTE, anchor="ra")
+            p.hairline(d, y + 168)
         ty = 1580
         xs = [M + 30 + i * ((W - 2 * M - 60) // max(len(stops) - 1, 1)) for i in range(len(stops))]
         d.line([(xs[0], ty), (xs[-1], ty)], fill=HAIR, width=3)
