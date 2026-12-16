@@ -1,0 +1,10 @@
+out/
+*.mtz
+*.ttf
+*.otf
+*.ttc
+__pycache__/
+.DS_Store
+ui*.xml
+*.png
+*.jpg
