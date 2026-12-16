@@ -146,6 +146,34 @@ git clone https://github.com/zhangswings/hyperos-font-mtz ~/.workbuddy/skills/hy
 - 字体生效范围：系统层。自带字体的 App（社交、支付、短视频等）不会跟随变化。
 - 系统大版本更新后字体可能回退默认，重新应用一次即可。
 - 重复导入同名包会出现多条条目（目前没有删除入口），建议一次导入到位。
+- 部分 ROM / 主题商店版本对本地导入的字体做 DRM 授权校验，应用时会报 `downloadRight!402`，见下方[排查一节](#-应用时报-downloadright402)。
+
+## 🩺 应用时报 `downloadRight!402`？
+
+**现象**：MTZ 导入成功、详情页和预览图正常显示，点「应用」时弹「服务暂时不可用，请稍后重试 / error: downloadRight!402」。
+
+这不是包坏了。包已经被识别，卡住的是主题商店向小米服务器做的 **DRM 授权校验**（社区里对应的原始报错是 `third-party sources are not supported / auth rejected: 402`）。它只看账号、网络和 ROM 策略，不读包内字段——**改 `description.xml` 或重新打包解决不了**。部分 HyperOS 版本（尤其国际版 ROM 和新版主题商店）已收紧本地导入字体的应用策略。
+
+按成本从低到高，先试免 Root 的：
+
+| 顺序 | 做法 | 说明 |
+|---|---|---|
+| 1 | 关掉 VPN / 代理，切 4G/5G 或换 Wi-Fi 重试 | 代理和海外 IP 是这类校验失败的高频诱因 |
+| 2 | 主题商店 → 我的 → 设置 → 退出小米账号，再点「应用」 | 社区多帖反馈退出后能通过；成功后再登录 |
+| 3 | 设置 → 应用 → 主题商店 / 主题 → 清除数据 + 缓存，重新导入 | 对 `getOrder 200003` 等同类错误普遍有效 |
+| 4 | 主题商店 → 我的 → 设置 → 隐私 → 权限详情 → 允许「设备 ID」 | xiaomi.eu 社区成功案例 |
+| 5 | 设置 → 应用 → 主题商店 → ⋮ → 卸载更新（回到出厂版本） | HyperOS 3 部分机型恢复本地导入；有些 ROM 无效 |
+| 6 | Shizuku（无线调试）+ 第三方编辑器（如 ChaoMe Theme Editor / MTZ Studio）导入后应用 | 非官方工具；新版主题商店可能拒绝改包，只允许单品混搭；注意权限 |
+
+仍然不行，说明该 ROM 已从系统层收紧，只剩需要更多权限的路。**以下自行评估风险：解锁 BL、Root、OTA 与支付类 App 可能受影响，本项目不提供也不背书**：
+
+- Magisk / KernelSU 模块绕过或解除主题商店的授权 / 区域校验（如 MIUI Theme & Font Rights Enabler、Root MTZ Import、Theme Manager Region Fix）
+- 刷 xiaomi.eu 等社区 ROM
+- 或先换回默认字体，等系统更新后再试
+
+> 以上整理自公开社区反馈（MIUI 论坛、xiaomi.eu、XDA、r/HyperOS），非官方支持，效果因机型、ROM、主题商店版本而异。本项目实测基线只有一台 HyperOS 4 国行机（见[实测记录](#-实测记录)），不代表所有机型。
+
+遇到 402 欢迎开 issue，请带上：机型、ROM 类型（国行 / 国际 / eu）、HyperOS 版本、主题商店版本、是否登录小米账号、是否开 VPN、上述哪一步有效。
 
 ## 常见问题
 
