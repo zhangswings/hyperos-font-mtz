@@ -128,6 +128,7 @@ git clone https://github.com/zhangswings/hyperos-font-mtz ~/.workbuddy/skills/hy
 | `scripts/adb_install.sh awake` | USB 连接时保持常亮 + 唤醒屏幕 |
 | `scripts/adb_install.sh dump-ui [out.xml]` | dump 界面层级，用来算点击坐标 |
 | `scripts/adb_install.sh shot <out.png>` | 截屏 |
+| `scripts/collect_env.sh [--watch N]` | 只读采集体检（账号有无 / VPN / 代理 / 主题商店版本 / DRM 日志），输出 `env-report.txt`，排查 402 用 |
 
 ## 🧭 实测记录
 
@@ -173,7 +174,19 @@ git clone https://github.com/zhangswings/hyperos-font-mtz ~/.workbuddy/skills/hy
 
 > 以上整理自公开社区反馈（MIUI 论坛、xiaomi.eu、XDA、r/HyperOS），非官方支持，效果因机型、ROM、主题商店版本而异。本项目实测基线只有一台 HyperOS 4 国行机（见[实测记录](#-实测记录)），不代表所有机型。
 
-遇到 402 欢迎开 issue，请带上：机型、ROM 类型（国行 / 国际 / eu）、HyperOS 版本、主题商店版本、是否登录小米账号、是否开 VPN、上述哪一步有效。
+**免安装体检**：手机连电脑跑 `scripts/collect_env.sh`（只读、不装 APK、不改手机）：
+
+```bash
+# 体检并生成 env-report.txt（没设备时可直接复制输出）
+scripts/collect_env.sh
+
+# 复现 402：先开监听 25 秒，再在手机上点「应用」，抓 downloadRight / DRM / APP-AVTT 日志
+scripts/collect_env.sh --watch 25
+```
+
+自动检查：机型 / ROM / 区域、主题商店与主题管理器版本号、小米账号有无、VPN / 代理、最近主题日志，并与本仓库实测可用基线（Redmi K100 / `4.0.6.0.XHPCNXM` 国行）对照。只读采集：不读账号名、手机号、序列号。
+
+遇到 402 欢迎开 issue，请带上：机型、ROM 类型（国行 / 国际 / eu）、HyperOS 版本、主题商店版本、是否登录小米账号、是否开 VPN、上述哪一步有效，以及 `env-report.txt`。
 
 ## 常见问题
 

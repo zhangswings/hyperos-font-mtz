@@ -119,6 +119,7 @@ adb shell input tap <cx> <cy>           # bounds 取中心点
 | 主题商店 | 我的 → 字体 → 本地 | 条目带 `正在使用,<title>` 标记 |
 | 应用日志 | `adb logcat -d \| grep APP-AVTT` | `DRM_SUCCESS, ApplyCodeSet = [fonts]`，且 `font_var_weight=[…]` 与实例一致 |
 | 视觉 | 打开设置页截图 | 系统界面已换字形 |
+| 402 体检 | 电脑端 `scripts/collect_env.sh [--watch N]` | 只读采集账号有无 / VPN / 代理 / 主题商店版本 / DRM 日志并出报告；复现 402 时先开 `--watch` 再点「应用」 |
 
 验证完把手机里的临时 mtz 删掉（`adb shell rm -f <path>`），只留主题商店私有缓存里的字体本体。
 
