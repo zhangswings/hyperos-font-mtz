@@ -129,6 +129,7 @@ git clone https://github.com/zhangswings/hyperos-font-mtz ~/.workbuddy/skills/hy
 | `scripts/adb_install.sh dump-ui [out.xml]` | dump 界面层级，用来算点击坐标 |
 | `scripts/adb_install.sh shot <out.png>` | 截屏 |
 | `scripts/collect_env.sh [--watch N]` | 只读采集体检（账号有无 / VPN / 代理 / 主题商店版本 / DRM 日志），输出 `env-report.txt`，排查 402 用 |
+| `scripts/cert_flow.sh check\|push\|status` | 证书法工具：校验 `.mra` 与 MTZ 的 sha1 配对、按正确文件名写入 `rights/theme`、查看证书与 DRM 日志；不生成/不改写证书，见 [docs/cert-method.md](docs/cert-method.md) |
 
 ## 🧭 实测记录
 
@@ -190,6 +191,24 @@ scripts/collect_env.sh --watch 25
 
 遇到 402 欢迎开 issue，请带上：机型、ROM 类型（国行 / 国际 / eu）、HyperOS 版本、主题商店版本、是否登录小米账号、是否开 VPN、上述哪一步有效，以及 `env-report.txt`。目前已反馈 402 的机型：小米 14、Redmi K90、Redmi K90 Pro Max（均较新机型，待收版本号做矩阵）；已知可成功：Redmi K100 / HyperOS 4.0.6.0.XHPCNXM 国行（唯一实测基线）。
 
+## 🔐 证书法（`.mra` + 原版 MTZ）
+
+2026-12 社区流传的「可变字体 + 证书」教程（如 iOS 苹方可变字体），本质是**预置授权凭据**：把 `<sha1(mtz)>.mra` 放进主题商店的 `rights/theme/`，校验直接命中，不再走联网 `downloadRight`（402 就出在那一步）。`.mra` 的资产 uid 是 `sha1(mtz):sha1(font)`——**一个证书只配一个未改动的 MTZ**，重打包即失效。
+
+本项目把它从「MT 管理器手动复制」压成两条命令（免 MT 管理器、免 Shizuku）：
+
+```bash
+scripts/cert_flow.sh check /path/font.mtz /path/font.mra   # 离线校验配对与证书命名
+scripts/cert_flow.sh push  /path/font.mtz /path/font.mra   # 按 <sha1(mtz)>.mra 写入证书 + 推送 MTZ
+scripts/cert_flow.sh status                                # 已有证书、命名异常项、最近 DRM 日志
+```
+
+然后照常：主题商店 → 我的 → 主题 → 从SD卡导入 → 我的 → 字体 → 本地 → 应用。
+
+- 常见失败：证书文件名带 `(1)` / 空格（重复下载自动加后缀）；MT 管理器里「移动」而非复制；`rights/theme` 不存在（先随便应用一款字体生成）；自己重打包过 MTZ；OS4 上已有失败反馈（见评论区）。
+- **红线**：仓库不附带任何 `.mra`、不分发 iOS 苹方等版权字体；脚本只搬运你**自己有权使用**的证书，不生成、不改写、不伪造。要公开分享请只用 OFL 字体走上面的方式 A/B。
+- 完整原理、字段、坑表 → [docs/cert-method.md](docs/cert-method.md)。
+
 ## 常见问题
 
 <details>
@@ -234,11 +253,13 @@ hyperos-font-mtz/
 ├── scripts/
 │   ├── build_mtz.py            # 渲染预览图 + description.xml + 打包 .mtz
 │   ├── inspect_font.py         # 读字体元数据
-│   └── adb_install.sh          # adb 辅助命令集
+│   ├── collect_env.sh          # 只读体检（402 排查）
+│   └── cert_flow.sh            # 证书法：配对校验 / 写入 rights / 状态
 ├── docs/
 │   ├── fonts.md                # 字体目录与上游校验表
 │   ├── mtz-format.md           # MTZ 包结构 / description.xml 字段 / 预览图规格
 │   ├── hyperos-flow.md         # 主题商店导入路径、日志特征、adb 注意事项
+│   ├── cert-method.md          # 证书法原理、步骤、坑表与合规边界
 │   └── previews/               # 内置字体封面展示
 └── licenses/                   # 各内置字体上游 OFL 原文（随字体分发）
 ```

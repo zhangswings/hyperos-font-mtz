@@ -136,7 +136,7 @@ adb shell input tap <cx> <cy>           # bounds 取中心点
 | 系统大版本更新后字体回默认 | 主题资源被重置 | 回字体列表重新应用即可 |
 | 单字重静态字体只有一档 `fontWeight=400` | 正常（字体本身只有一个字重） | 界面粗体由系统合成；不要为它伪造多档字重 |
 | 提示主题不兼容 / 校验失败 | 部分机型/版本有签名策略 | 无解时如实告知用户，不要尝试绕过系统校验 |
-| 点「应用」弹「服务暂时不可用 / downloadRight!402」 | 主题商店的 DRM 授权校验（third-party / auth rejected 402），与包本身无关 | 先按 README「应用时报 402」排查（关 VPN → 退出主题商店账号 → 清主题商店数据 → 允许设备 ID → 卸载更新 → Shizuku 类工具）；仍无效则如实说明该 ROM 已收紧，不代做 Root/刷机 |
+| 点「应用」弹「服务暂时不可用 / downloadRight!402」 | 主题商店的 DRM 授权校验（third-party / auth rejected 402），与包本身无关 | 先按 README「应用时报 402」排查（关 VPN → 退出主题商店账号 → 清主题商店数据 → 允许设备 ID → 卸载更新 → Shizuku 类工具）；用户**自己持有**与该 MTZ 配套的 `.mra` 证书时，可用 `scripts/cert_flow.sh check/push` 写入 `rights/theme`（见 docs/cert-method.md，不生成/不伪造证书，不附带版权字体）；仍无效则如实说明该 ROM 已收紧，不代做 Root/刷机 |
 
 ## 交付清单
 
