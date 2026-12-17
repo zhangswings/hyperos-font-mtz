@@ -140,6 +140,7 @@ git clone https://github.com/zhangswings/hyperos-font-mtz ~/.workbuddy/skills/hy
 | 静态单字重字体（LXGW WenKai Regular） | ✅ 导入、应用成功；`font_var_weight=[400]`，界面切换为楷体 |
 | 7 档实例的 Noto 可变包 | 由同一脚本生成，未单独在机身上逐一验证（导入逻辑相同，欢迎反馈） |
 | 自绘 4 张预览图 | ✅ 主题商店详情页正常展示，无裁切 |
+| 证书法（`cert_flow.sh push` 预置 LXGW 的 `.mra` → 从SD卡导入 → 应用） | ✅ 2026-12-17 实机验证：`DRM_SUCCESS, ApplyCodeSet=[fonts]`，无 `downloadRight`；证书未被主题商店改写（明细见 [docs/cert-method.md](docs/cert-method.md#5-实测记录redmi-k100--hyperos-4060xhpncm-国行2026-12-17)） |
 
 ## 兼容性与边界
 
@@ -207,7 +208,7 @@ scripts/cert_flow.sh status                                # 已有证书、命�
 
 - 常见失败：证书文件名带 `(1)` / 空格（重复下载自动加后缀）；MT 管理器里「移动」而非复制；`rights/theme` 不存在（先随便应用一款字体生成）；自己重打包过 MTZ；OS4 上已有失败反馈（见评论区）。
 - **红线**：仓库不附带任何 `.mra`、不分发 iOS 苹方等版权字体；脚本只搬运你**自己有权使用**的证书，不生成、不改写、不伪造。要公开分享请只用 OFL 字体走上面的方式 A/B。
-- 完整原理、字段、坑表 → [docs/cert-method.md](docs/cert-method.md)。
+- 完整原理、字段、坑表 → [docs/cert-method.md](docs/cert-method.md)。**实测状态**：2026-12-17 在 K100 国行用仓库自带 OFL 字体 LXGW WenKai + 本机签发的证书走通 `push`→导入→应用（`DRM_SUCCESS`，无 `downloadRight`）；他人分享的证书、其它机型、3 天窗口到期后的行为仍未验证。
 
 ## 常见问题
 

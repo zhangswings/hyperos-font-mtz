@@ -67,9 +67,21 @@ scripts/cert_flow.sh status
 | `rights/theme` 不存在 | 还没触发过授权目录创建 | 先在主题商店任意应用一款字体或主题，再重跑 `push` |
 | OS4 上完全找不到 `.data` 子目录 / 导入第三方字体失效 | 评论区已有多条 OS4 失败反馈 | 以 `status` 的日志和 `collect_env.sh` 报告为准，不行就走 README 里 402 的其他路线 |
 | 用几天后掉回默认字体 | 本地导入生成的凭据带约 3 天时间窗；系统更新也可能重置授权 | 重新应用一次；仍不行则证书已失效 |
+| 选文件时找不到推送到 `/sdcard/Download` 的 MTZ | 文件选择器里的「下载」是 `/sdcard/下载`（里面还套了一个空的 `Download`），不是 `/sdcard/Download` | 进「内部存储设备」根目录找 `Download`；或直接把 MTZ 复制到 `/sdcard/下载/` 再选 |
 | 微信 / 部分 App 字体没变 | App 自带字体 | 与证书无关，见 README 常见问题 |
 
-## 5. 合规与安全边界
+## 5. 实测记录（Redmi K100 / HyperOS 4.0.6.0.XHPCNXM 国行，2026-12-17）
+
+用仓库自带的 OFL 字体 **LXGW WenKai**（`8cc5fff1…`）与它在 K100 上「从SD卡导入」时主题商店自己签发的 `.mra` 做验证：
+
+1. 备份并删除设备上的 `rights/theme/8cc5fff1…mra`，运行 `cert_flow.sh push`：证书按 `<sha1(mtz)>.mra` 写回并通过设备侧 sha1 校验，MTZ 推送并登记媒体库。
+2. 对已导入条目点「应用」→ `APP-AVTT: check after apply task :result = DRM_SUCCESS,ApplyCodeSet = [fonts],Resource = 8cc5fff1…,title = LXGW WenKai,rightPath = null`；`drm : checking asset b682c097…（字体 hash）with …/8cc5fff1….mra` → `right object has matched imei`。全程无 `downloadRight`。
+3. 再走一次「主题 → 从SD卡导入 → 选 `LXGWWenKai.mtz` → 字体 → 本地 → 应用」，新导入条目同样 `DRM_SUCCESS`。
+4. 应用完成后证书文件未被主题商店改写（仍是 `push` 写的那份，sha1 一致）；`cert_flow.sh status` 正常列出证书与命名检查。
+
+**结论与边界**：预置证书 + 原版 MTZ 的链路在 K100 上有效。但 K100 本身对本地导入较宽松（导入时主题商店会自己生成带 3 天时间窗的 `.mra`），本次用的也是本机自签的证书——**没有验证**别人分享的证书、其它机型，以及 3 天窗口到期后的行为。
+
+## 6. 合规与安全边界
 
 - **不伪造、不改写 `.mra`**。文件里加密字段是 `nop` 不代表可以自己造：那属于绕过授权校验，也有法律风险，本项目不提供、不教、不接受此类 PR。
 - **不随仓库分发证书**。`.mra` 是他人账号 / 设备上的授权凭据，来源与授权范围不明；请只使用你自己有权使用的证书（例如自己在主题商店获取或导入生成的）。

@@ -171,7 +171,7 @@ cmd_status() {
   done
   echo
   echo "最近与字体授权/DRM 相关的日志（末尾 12 行）："
-  "$ADB" shell "logcat -d -t 400 2>/dev/null | grep -E 'APP-AVTT|drm|DRM|downloadRight|CheckPresetFont|rights|ApplyCodeSet' | tail -n 12" | tr -d '\r' || true
+  "$ADB" shell "logcat -d -s APP-AVTT drm ThemeManager 2>/dev/null | tail -n 12" | tr -d '\r' || true
 }
 
 case "${1:-}" in
